@@ -1,0 +1,8 @@
+engine/.venv/
+data/
+agents_library/
+memory/
+tests/__pycache__/
+__pycache__/
+*.bak
+web/fonts/

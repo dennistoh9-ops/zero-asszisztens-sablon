@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Titkok, beállítások és saját adatok: SOHA nem kerülhetnek fel
+.env
+.env.*
+.sync_key
+*.key
+*.enc
+*token*.txt
+*.sqlite3*
+*.log
+*.pid
+/data/
+/memory/
+/engine/data/
+/docs/tervek/
+graphify-out/
+/engine/agent_ter/*.json
+!/engine/agent_ter/beallitas.example.json
+agy_adatok/
+munka/
+_munkas/
+telegram_kepek/
+_szinkron_mentes/

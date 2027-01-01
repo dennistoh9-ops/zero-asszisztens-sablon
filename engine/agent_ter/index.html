@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ügynök-tér</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <section id="stage">
+    <canvas id="gl"></canvas>
+    <div id="bubbles"></div>
+    <header id="top">
+      <div class="brand"><span class="dot" id="live"></span><b>ÜGYNÖK-TÉR</b><span class="sub"><span id="status">kapcsolódás...</span> <i id="elapsed"></i></span><span id="jobChip" class="jobchip" hidden></span></div>
+      <div class="actions">
+        <label class="num">Leadek <input id="n" type="number" min="1" max="50" value="30"></label>
+        <button id="btnFind" class="primary" title="TELJES FOLYAMAT: új leadeket keres, minősít, email címet keres nekik, megíratja a levelet, az Agy ellenőrzi. Küldés csak a te jóváhagyásoddal.">&#9654; Lead-keresés indítása</button>
+        <label class="num" title="Ennyi email címig keres. Amint megvan, leáll, és megírja a leveleket.">Email cél <input id="emGoal" type="number" min="1" max="50" value="5"></label>
+        <button id="btnEmails" title="CSAK A KOSÁRBÓL: a már elfogadott leadeknek keres email címet, megíratja a levelet, az Agy ellenőrzi. Új leadet NEM keres. Küldés csak a te jóváhagyásoddal.">&#9993; Email-keresés indítása <i id="emN2"></i></button>
+        <button id="btnStop" hidden>&#9632; Leállít</button>
+        <button id="btnReplay">&#8635; Visszajátszás</button>
+        <button id="btnView" title="Nézet visszaállítása (dupla kattintás is)">&#8962;</button>
+      </div>
+    </header>
+    <div id="viewHint">Húzd az egérrel: mozgatás &middot; görgő: nagyítás &middot; dupla kattintás: alaphelyzet</div>
+    <div id="bottom">
+      <div id="spot">
+        <div class="sc lead" id="leadCard"></div>
+        <div class="sc mail" id="mailCard"></div>
+      </div>
+      <div id="counters"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="banner" hidden></div>
+  </section>
+  <aside id="panel">
+    <section id="monitor" aria-label="API-k és kreditek">
+      <div class="mon-head"><b>API-K ÉS KREDITEK</b><button id="monRefresh" title="Frissítés">&#8635;</button></div>
+      <div class="mon" id="mon-anthropic"><i class="dot"></i><div><b>Claude (Anthropic)</b><span>ellenőrzés...</span><button class="keybtn" data-key="anthropic" type="button">API kulcs módosítása</button></div></div>
+      <div class="mon" id="mon-bc"><i class="dot"></i><div><b>BetterContact</b><span>ellenőrzés...</span><button class="keybtn" data-key="bettercontact" type="button">API kulcs módosítása</button></div><em id="bcNum"></em></div>
+      <div class="mon" id="mon-mail"><i class="dot"></i><div><b>Postafiók</b><span>ellenőrzés...</span></div></div>
+    </section>
+    <nav id="tabs">
+      <button data-tab="feed" class="on">Napló</button>
+      <button data-tab="accepted">Elfogadottak</button>
+      <button data-tab="approve">Jóváhagyás <i id="apCount"></i></button>
+      <button data-tab="mails">Levelek <i id="mlCount"></i></button>
+      <button data-tab="replies">Válaszok <i id="rpCount"></i></button>
+      <button data-tab="suggest">Javaslatok <i id="sgCount"></i></button>
+      <button data-tab="agy">Agy <i id="agCount"></i></button>
+      <button data-tab="trash">Kuka <i id="trCount"></i></button>
+      <button data-tab="leads">Mind</button>
+    </nav>
+    <div id="feed" class="tab on"></div>
+    <div id="accepted" class="tab"></div>
+    <div id="approve" class="tab"></div>
+    <div id="mails" class="tab"></div>
+    <div id="replies" class="tab"></div>
+    <div id="suggest" class="tab"></div>
+    <div id="agy" class="tab"></div>
+    <div id="trash" class="tab"></div>
+    <div id="leads" class="tab"></div>
+    <p class="note">Ez az oldal csak megjeleníti, mit csinál a program. Levelet nem küld, és a jelszavaidat nem adja át a böngészőnek.</p>
+  </aside>
+</div>
+<div id="keyModal" class="modal" hidden>
+  <form class="mbox" id="keyForm" role="dialog" aria-modal="true" aria-labelledby="kmTitle" autocomplete="off">
+    <h3 id="kmTitle"></h3>
+    <p class="hint" id="kmHint"></p>
+    <label id="kmModelWrap">Modell (provider:modell)<input id="kmModel" autocomplete="off" spellcheck="false"></label>
+    <label>Új API kulcs<input id="kmKey" type="password" autocomplete="new-password" spellcheck="false" required></label>
+    <div id="kmMsg" role="status"></div>
+    <div class="mbtns"><button type="button" id="kmCancel">Mégse</button><button type="submit" class="primary" id="kmSave">Ellenőrzés és mentés</button></div>
+  </form>
+</div>
+<script src="/three.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

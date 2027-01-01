@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Asszisztens</title>
+<meta name="description" content="Zero: A tulajdonos üzleti asszisztens rendszere. Főfőnök, agent-csapat, élő dashboard.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grid"></i></div>
+
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle class="ring r1" cx="24" cy="24" r="20"/><circle class="ring r2" cx="24" cy="24" r="13"/><circle class="core" cx="24" cy="24" r="5.5"/></svg>
+      <div class="brand-text"><b>Zero</b><span>Asszisztens</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Fő menü"></nav>
+    <div class="side-foot">
+      <div class="health-issues" id="healthIssues" hidden></div>
+      <div class="eng" id="engPill"><i class="dot"></i><span>Zero</span><em id="engText">…</em></div>
+      <div class="meter" id="claudeMeter" title="Claude heti keret">
+        <div class="meter-head"><span>Claude heti keret</span><b id="claudeVal">–</b></div>
+        <div class="bar"><i id="claudeBar"></i></div>
+        <small id="claudeReset"></small>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+      <form class="cmd" id="cmdForm" autocomplete="off">
+        <span class="cmd-ico" aria-hidden="true">◎</span>
+        <input id="cmdInput" type="text" maxlength="1500" placeholder="Mondja meg Zerónak, mit csináljon…  pl. Keress fodrászt Győrben" aria-label="Parancs Zerónak" enterkeyhint="send">
+        <kbd>Ctrl K</kbd>
+        <button class="mic" type="button" id="micBtn" title="Beszélgetés Zeróval hangon (kattintson, és beszéljen)" aria-label="Hangos beszélgetés Zeróval" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+        </button>
+        <button class="go" type="submit" id="cmdGo">Küldés</button>
+      </form>
+      <div class="top-right">
+        <div class="day" id="dayBox" title="Cél: napok és ügyfelek"><span>Nap</span><b id="dayNow">–</b><em id="dayGoal"></em></div>
+        <select class="fld" id="industrySel" aria-label="Iparág"><option value="">Minden iparág</option></select>
+        <select class="fld" id="marketSel" aria-label="Piac"><option value="both">Mindkét piac</option><option value="HU">Magyar piac</option><option value="SK">Szlovák piac</option></select>
+        <button class="btn sm" type="button" id="searchBtn" aria-pressed="false">Lead-keresés indítása</button>
+        <label class="live" id="liveBox" title="Élő küldés: a jóváhagyott levelek valóban kimennek">
+          <input type="checkbox" id="liveSwitch" aria-label="Élő küldés">
+          <span class="sw"><i></i></span><span class="live-txt" id="liveTxt">Élő küldés: KI</span>
+        </label>
+      </div>
+    </header>
+
+    <div class="reply" id="reply" role="status" aria-live="polite" hidden></div>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Részletek"></aside>
+<dialog class="dlg" id="dlg"></dialog>
+<script src="/voice.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
